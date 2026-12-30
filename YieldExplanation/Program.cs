@@ -22,9 +22,21 @@ internal class Program
         //    Console.WriteLine(item);
         //}
 
-        foreach (var item in GetNumOrdinary())
+        //foreach (var item in GetNumYield().Take(5))
+        //{
+        //    Console.WriteLine(item);
+        //}
+
+        foreach (var item in GetNumYield())
         {
-            Console.WriteLine(item);
+            if (item > 5)
+            {
+                Console.WriteLine(item);
+            }
+            else
+            {
+                break;
+            }
         }
     }
 
@@ -33,12 +45,22 @@ internal class Program
         var i = 0;
         var res = new List<int>();
 
-        while (i < 10000000)
+        while (i < 10_000_000)
         {
             res.Add(i++);
         }
 
         return res;
+    }
+
+    private static IEnumerable<int> GetNumYield()
+    {
+        var i = 0;
+
+        while (i < 10000000)
+        {
+            yield return i++;
+        }
     }
 
     public static IEnumerable<int> GetNumbers()
